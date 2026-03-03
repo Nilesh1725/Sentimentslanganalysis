@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  sentiment-analysis:
+    build: .
+    container_name: sentiment-analysis-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app
+      - ./training/data.csv:/app/data.csv
+    environment:
+      - TF_CPP_MIN_LOG_LEVEL=2
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
